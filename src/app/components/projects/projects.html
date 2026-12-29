@@ -1,0 +1,46 @@
+<section class="projects-section" id="projects">
+
+    <div class="projects-container">
+
+        <div class="projects-heading">
+            <span class="section-eyebrow">MY WORK</span>
+
+            <h2>Featured Projects</h2>
+
+            <p>
+                Explore applications and digital products
+                built with modern technologies.
+            </p>
+        </div>
+
+        <div class="project-filters">
+            @for (category of categories; track category) {
+            <button type="button" [class.active]="selectedCategory() === category" (click)="changeCategory(category)">
+
+                {{ category }}
+
+                <span>{{ getCategoryCount(category) }}</span>
+
+            </button>
+            }
+        </div>
+
+        <div class="projects-grid">
+
+            @for (project of filteredProjects(); track project.id) {
+            <app-project-card [project]="project" (viewDetails)="openProject($event)" />
+            } @empty {
+            <p class="empty-projects">
+                No projects found in this category.
+            </p>
+            }
+
+        </div>
+
+    </div>
+
+    @if (selectedProject(); as project) {
+    <app-project-modal [project]="project" (close)="closeProject()" />
+    }
+
+</section>

@@ -1,0 +1,60 @@
+<div class="modal-overlay" (click)="closeModal()">
+
+    <div class="modal-content" role="dialog" aria-modal="true" aria-label="Project details"
+        (click)="$event.stopPropagation()">
+
+        <button type="button" class="modal-close" (click)="closeModal()" aria-label="Close project details">
+            ✕
+        </button>
+
+        <div class="modal-header">
+
+            <span>PROJECT DETAILS</span>
+
+            <h2>{{ project.title }}</h2>
+
+            <p>{{ project.category }}</p>
+
+        </div>
+
+        <div class="modal-body">
+
+            <div class="modal-status">
+                {{ project.status }}
+            </div>
+
+            <h3>About this project</h3>
+
+            <p>{{ project.longDescription }}</p>
+
+            <h3>Technologies Used</h3>
+
+            <div class="modal-technologies">
+
+                @for (tech of project.technologies; track tech) {
+                <span>{{ tech }}</span>
+                }
+
+            </div>
+
+            <div class="modal-actions">
+
+                <a [href]="project.githubUrl" target="_blank" rel="noopener noreferrer" class="primary-btn">
+                    View GitHub ↗
+                </a>
+
+                @if (project.liveUrl) {
+
+                <a [href]="project.liveUrl" target="_blank" rel="noopener noreferrer" class="outline-btn">
+                    Live Demo ↗
+                </a>
+
+                }
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

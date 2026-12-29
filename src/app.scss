@@ -1,0 +1,6 @@
+.footer { background: var(--bg-secondary); border-top: 1px solid var(--border); padding: 30px 0; }
+.footer-content { display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap; }
+.footer-content > p { color:var(--muted); font-size:12px; margin:0; }
+.footer-logo { color:var(--text); font:700 20px 'Space Grotesk',sans-serif; letter-spacing:.5px; }
+.footer-logo span { color:var(--primary); }
+@media(max-width:700px){ .footer-content{flex-direction:column;text-align:center;} }

@@ -1,0 +1,57 @@
+<section class="section about-section" id="about">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <p class="eyebrow">GET TO KNOW ME</p>
+            <h2>About Me</h2>
+            <p>A little introduction about my journey as a developer.</p>
+        </div>
+
+        <div class="about-grid">
+
+            <div class="about-content">
+
+                <h3>
+                    Turning ideas into
+                    <span>digital experiences.</span>
+                </h3>
+
+                <p>
+                    I'm a Computer Science and Engineering graduate
+                    passionate about building modern web applications.
+                </p>
+
+                <p>
+                    My development interests include backend architecture,
+                    frontend engineering, database design and creating
+                    useful digital products.
+                </p>
+
+                <p>
+                    I enjoy learning new technologies, solving problems
+                    and continuously improving my development skills.
+                </p>
+
+                <a href="#contact" class="primary-btn">
+                    Let's Connect ↗
+                </a>
+
+            </div>
+
+            <div class="stats-grid">
+
+                @for (stat of statistics; track stat.label) {
+                <div class="stat-card">
+                    <h3>{{ stat.value }}</h3>
+                    <p>{{ stat.label }}</p>
+                </div>
+                }
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

@@ -1,0 +1,22 @@
+:host { display:block; min-width:0; height:100%; }
+.project-card { height:100%; overflow:hidden; display:flex; flex-direction:column; background:var(--surface); border:1px solid var(--card-border); border-radius:12px; box-shadow:var(--shadow); transition:transform .25s,border-color .25s; }
+.project-card:hover { transform:translateY(-5px); border-color:var(--primary); }
+.project-preview { position:relative; display:block; width:100%; aspect-ratio:16/9; overflow:hidden; padding:0; border:0; background:linear-gradient(135deg,#10283a,#172338 55%,#0b1525); cursor:pointer; text-align:left; }
+.project-preview img { width:100%; height:100%; object-fit:cover; opacity:.88; transition:transform .45s,opacity .3s; }
+.project-card:hover .project-preview img { transform:scale(1.045); opacity:.55; }
+.project-index { position:absolute; top:12px; left:13px; padding:5px 8px; color:#eaf8ff; background:#071421b8; border:1px solid #ffffff26; border-radius:5px; font-size:10px; letter-spacing:1px; }
+.preview-overlay { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; gap:8px; color:#fff; font-size:13px; font-weight:700; opacity:0; transition:opacity .25s; }
+.project-card:hover .preview-overlay,.project-preview:focus-visible .preview-overlay { opacity:1; }
+.project-card-body { display:flex; flex:1; flex-direction:column; padding:18px; }
+.project-card-meta { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:13px; }
+.project-category { color:var(--primary); font-size:10px; font-weight:700; letter-spacing:.8px; text-transform:uppercase; }
+.project-status { display:flex; align-items:center; gap:6px; color:var(--muted); font-size:9px; }
+.project-status i { width:6px; height:6px; border-radius:50%; background:#22c55e; }
+.project-card h3 { margin:0 0 8px; color:var(--text); font:700 20px 'Space Grotesk',sans-serif; }
+.project-description { min-height:44px; margin:0; color:var(--text-secondary); font-size:12px; line-height:1.7; }
+.project-technologies { display:flex; flex-wrap:wrap; gap:6px; margin-top:15px; }
+.technology-tag { padding:5px 8px; color:var(--muted); background:var(--surface-elevated); border:1px solid var(--border); border-radius:4px; font-size:9px; }
+.project-footer { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:auto; padding-top:15px; }
+.details-link,.github-link { padding:0; color:var(--primary); background:none; border:0; font-size:11px; font-weight:600; cursor:pointer; }
+.details-link:hover,.github-link:hover { color:var(--text); }
+@media(max-width:620px) { .project-card-body { padding:16px; } .project-description { min-height:0; } }

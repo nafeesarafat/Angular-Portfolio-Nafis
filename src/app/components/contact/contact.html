@@ -1,0 +1,83 @@
+<section class="section contact-section" id="contact">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <p class="eyebrow">GET IN TOUCH</p>
+            <h2>Let's Work Together</h2>
+            <p>
+                Have a project in mind or want to discuss an opportunity?
+                Feel free to reach out.
+            </p>
+        </div>
+
+        <div class="contact-grid">
+
+            <div class="contact-information">
+
+                <h3>Let's start a conversation.</h3>
+
+                <p>
+                    I'm always interested in discussing new projects,
+                    development opportunities and innovative ideas.
+                </p>
+
+                <div class="contact-item">
+                    <span>Email</span>
+                    <a [href]="'mailto:' + email">{{ email }}</a>
+                </div>
+
+                <div class="contact-item">
+                    <span>Location</span>
+                    <p>Bangladesh</p>
+                </div>
+
+                <div class="contact-item">
+                    <span>GitHub</span>
+                    <a href="https://github.com/" target="_blank" rel="noopener noreferrer">
+                        View GitHub Profile ↗
+                    </a>
+                </div>
+
+            </div>
+
+            <form class="contact-form" #contactForm="ngForm" (ngSubmit)="submitForm()">
+
+                <div class="form-group">
+
+                    <label for="visitorName">Your Name</label>
+
+                    <input id="visitorName" type="text" name="visitorName" [(ngModel)]="visitorName" required
+                        placeholder="Enter your name" />
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="visitorEmail">Your Email</label>
+
+                    <input id="visitorEmail" type="email" name="visitorEmail" [(ngModel)]="visitorEmail" required email
+                        placeholder="Enter your email" />
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="visitorMessage">Message</label>
+
+                    <textarea id="visitorMessage" name="visitorMessage" [(ngModel)]="visitorMessage" required rows="5"
+                        placeholder="Write your message..."></textarea>
+
+                </div>
+
+                <button type="submit" class="primary-btn" [disabled]="contactForm.invalid">
+                    Send Message ↗
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>

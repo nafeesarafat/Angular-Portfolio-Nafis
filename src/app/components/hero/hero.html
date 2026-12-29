@@ -1,0 +1,79 @@
+<section class="hero-section" id="home">
+
+    <div class="hero-glow"></div>
+
+    <div class="container hero-content">
+
+        <div class="hero-left">
+
+            <div class="availability">
+                <span class="status-dot"></span>
+                Available for opportunities
+            </div>
+
+            <p class="hero-intro">HELLO, I'M</p>
+
+            <h1>
+                {{ name }}
+                <span>.</span>
+            </h1>
+
+            <h2>{{ designation }}</h2>
+
+            <p class="hero-description">
+                {{ description }}
+            </p>
+
+            <div class="hero-actions">
+
+                <a href="#projects" class="primary-btn">
+                    Explore My Work ↗
+                </a>
+
+                <a href="#contact" class="outline-btn">
+                    Contact Me
+                </a>
+
+            </div>
+
+            <div class="tech-stack">
+
+                <span>TECH STACK</span>
+
+                <div class="tech-list">
+                    @for (tech of technologies; track tech) {
+                    <span>{{ tech }}</span>
+                    }
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="hero-right">
+
+            <div class="profile-frame">
+
+                <div class="profile-placeholder">
+                    <img src="/images/nafis.png" alt="Nafis Arafat">
+                </div>
+
+                <div class="floating-card">
+                    <span class="floating-icon">⌘</span>
+                    <div>
+                        <strong>Clean Code</strong>
+                        <small>Built with purpose</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <a href="#about" class="scroll-indicator">
+        SCROLL TO EXPLORE <span>↓</span>
+    </a>
+
+</section>

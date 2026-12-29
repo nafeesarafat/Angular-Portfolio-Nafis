@@ -1,0 +1,27 @@
+<article class="project-card">
+  <button type="button" class="project-preview" (click)="onViewDetails()" [attr.aria-label]="'View ' + project.title + ' project details'">
+    <img [src]="project.image.startsWith('/') ? project.image : '/' + project.image" [alt]="project.title + ' project preview'" loading="lazy">
+    <span class="preview-overlay">View project <span aria-hidden="true">↗</span></span>
+    <span class="project-index">0{{ project.id }}</span>
+  </button>
+
+  <div class="project-card-body">
+    <div class="project-card-meta">
+      <span class="project-category">{{ project.category }}</span>
+      <span class="project-status"><i></i>{{ project.status }}</span>
+    </div>
+    <h3>{{ project.title }}</h3>
+    <p class="project-description">{{ project.description }}</p>
+    <div class="project-technologies">
+      @for (technology of project.technologies; track technology) {
+        <span class="technology-tag">{{ technology }}</span>
+      }
+    </div>
+    <div class="project-footer">
+      <button type="button" class="details-link" (click)="onViewDetails()">View Details <span>↗</span></button>
+      @if (project.githubUrl && project.githubUrl !== 'https://github.com/') {
+        <a class="github-link" [href]="project.githubUrl" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      }
+    </div>
+  </div>
+</article>

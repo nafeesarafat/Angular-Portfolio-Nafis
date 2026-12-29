@@ -1,0 +1,21 @@
+:host { display:block; }
+.navbar-wrapper { position:sticky; top:0; z-index:1000; background:color-mix(in srgb,var(--bg) 88%,transparent); backdrop-filter:blur(16px); border-bottom:1px solid var(--border); }
+.navbar { min-height:72px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+.logo { color:var(--text); font:700 21px 'Space Grotesk',sans-serif; letter-spacing:1px; }
+.logo span { color:var(--primary); }
+.nav-content { display:flex; align-items:center; gap:32px; }
+.nav-links { display:flex; align-items:center; gap:25px; list-style:none; margin:0; padding:0; }
+.nav-links a { color:var(--muted); font-size:12px; transition:color .2s; }
+.nav-links a:hover { color:var(--primary); }
+.nav-actions { display:flex; align-items:center; gap:16px; }
+.theme-toggle { display:grid; place-items:center; width:35px; height:35px; color:var(--primary); background:var(--surface); border:1px solid var(--border); border-radius:50%; font-size:18px; cursor:pointer; }
+.nav-cta { color:var(--primary); font-size:12px; font-weight:700; white-space:nowrap; }
+.menu-toggle { display:none; color:var(--text); background:transparent; border:0; font-size:24px; cursor:pointer; }
+@media(max-width:760px) {
+ .navbar { min-height:64px; }
+ .menu-toggle { display:block; }
+ .nav-content { position:absolute; top:64px; left:0; right:0; display:none; align-items:stretch; flex-direction:column; gap:20px; padding:22px 24px 26px; background:var(--surface); border-bottom:1px solid var(--border); box-shadow:var(--shadow); }
+ .nav-content.open { display:flex; }
+ .nav-links { align-items:flex-start; flex-direction:column; gap:18px; }
+ .nav-actions { width:100%; justify-content:flex-start; }
+}

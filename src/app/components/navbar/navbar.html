@@ -1,0 +1,50 @@
+<header class="navbar-wrapper">
+
+    <nav class="navbar container">
+
+        <a href="#home" class="logo" (click)="closeMenu()">
+            {{ developerName }}<span>.</span>
+        </a>
+
+        <button class="menu-toggle" type="button" (click)="toggleMenu()" [attr.aria-expanded]="isMenuOpen"
+            aria-label="Toggle navigation">
+            {{ isMenuOpen ? '✕' : '☰' }}
+        </button>
+
+        <div class="nav-content" [class.open]="isMenuOpen">
+
+            <ul class="nav-links">
+
+                @for (item of menuItems; track item.label) {
+
+                <li>
+                    <a [href]="item.link" (click)="closeMenu()">
+                        {{ item.label }}
+                    </a>
+                </li>
+
+                }
+
+            </ul>
+
+            <div class="nav-actions">
+
+                <button class="theme-toggle" type="button" (click)="toggleTheme()" aria-label="Toggle theme">
+                    @if (currentTheme === 'dark') {
+                    ☀
+                    } @else {
+                    ☾
+                    }
+                </button>
+
+                <a href="#contact" class="nav-cta" (click)="closeMenu()">
+                    Let's Talk ↗
+                </a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+</header>
